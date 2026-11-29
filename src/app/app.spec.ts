@@ -1,24 +1,69 @@
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
 describe('App', () => {
+  let httpTesting: HttpTestingController;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    }).compileComponents();
+    httpTesting = TestBed.inject(HttpTestingController);
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  afterEach(() => {
+    httpTesting.verify();
   });
 
-  it('should render title', async () => {
+  it('loads the catalog and renders orderable products', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, langano-form');
+    fixture.detectChanges();
+
+    const request = httpTesting.expectOne('/products.json');
+    request.flush([
+      {
+        id: 'espresso',
+        name: 'Καφές espresso',
+        orderTypes: ['package', 'unit'],
+      },
+    ]);
+    fixture.detectChanges();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('h1')?.textContent).toContain('Η παραγγελία σας');
+    expect(element.textContent).toContain('Καφές espresso');
+    expect(element.querySelector('button.review-button')?.hasAttribute('disabled')).toBe(true);
+  });
+
+  it('enables order review after a positive quantity is entered', () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    httpTesting.expectOne('/products.json').flush([
+      {
+        id: 'espresso',
+        name: 'Καφές espresso',
+        orderTypes: ['package', 'unit'],
+      },
+    ]);
+    fixture.detectChanges();
+
+    const quantityInput = fixture.nativeElement.querySelector(
+      'input[aria-label="Καφές espresso - ποσότητα σε κιβώτια"]',
+    ) as HTMLInputElement;
+    quantityInput.value = '2';
+    quantityInput.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+
+    const reviewButton = fixture.nativeElement.querySelector(
+      'button.review-button',
+    ) as HTMLButtonElement;
+    expect(reviewButton.disabled).toBe(false);
+    expect(fixture.nativeElement.textContent).toContain('1 προϊόν στην παραγγελία');
+    expect(
+      fixture.nativeElement.querySelector('mat-card.product-card')?.classList.contains('has-order'),
+    ).toBe(true);
   });
 });

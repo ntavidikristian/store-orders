@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Έλεγχος παραγγελίας</h2>
+
+<mat-dialog-content class="review-content">
+  <section class="order-lines" aria-label="Προϊόντα παραγγελίας">
+    @for (item of items; track item.productId) {
+      <div class="order-line">
+        <span class="item-name">{{ item.productName }}</span>
+        <span class="item-quantities">
+          @if (item.packageQuantity > 0) {
+            {{ item.packageQuantity }} κιβ.
+          }
+          @if (item.unitQuantity > 0) {
+            {{ item.unitQuantity }} τεμ.
+          }
+        </span>
+      </div>
+    }
+  </section>
+
+  @if (pdfLoading()) {
+    <div class="pdf-status" aria-live="polite">
+      <mat-spinner diameter="32" />
+      <span>Δημιουργία προεπισκόπησης PDF...</span>
+    </div>
+  } @else if (pdfError()) {
+    <div class="pdf-status pdf-error" role="alert">
+      <mat-icon aria-hidden="true">error_outline</mat-icon>
+      <div>
+        <p>Δεν ήταν δυνατή η δημιουργία του PDF.</p>
+        <small>{{ pdfError() }}</small>
+      </div>
+      <button matButton="outlined" type="button" (click)="createPreview()">Προσπάθεια ξανά</button>
+    </div>
+  } @else if (trustedPdfUrl()) {
+    <iframe
+      class="pdf-preview"
+      [src]="trustedPdfUrl()"
+      title="Προεπισκόπηση αρχείου παραγγελίας PDF"
+    ></iframe>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button matButton="outlined" type="button" (click)="close()">Κλείσιμο</button>
+  @if (pdfUrl()) {
+    <a matButton="filled" [href]="pdfUrl()" [download]="fileName">
+      <mat-icon aria-hidden="true">download</mat-icon>
+      Λήψη PDF
+    </a>
+  }
+</mat-dialog-actions>

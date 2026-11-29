@@ -1,0 +1,224 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #f8f5f2;
+}
+
+.order-shell {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mat-sys-surface);
+}
+
+.brand-hero {
+  color: #fff7ec;
+  background:
+    radial-gradient(ellipse at 86% 0, rgb(195 132 66 / 16%), transparent 34rem),
+    linear-gradient(115deg, #26160e, #352015 62%, #402619);
+  box-shadow: 0 12px 30px rgb(42 24 14 / 16%);
+}
+
+.site-header {
+  width: min(calc(100% - 2rem), 1100px);
+  min-height: 76px;
+  margin-inline: auto;
+  padding-inline: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 240 220 / 16%);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #fff3e2;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d99a51;
+  border-radius: 50%;
+  color: #e6b16e;
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.brand-name {
+  color: #fff3e2;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.header-caption,
+.eyebrow {
+  color: #e5a957;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.page-intro {
+  width: min(calc(100% - 2rem), 1100px);
+  margin-inline: auto;
+  padding-block: clamp(1.7rem, 4vw, 2.5rem) 2rem;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  color: #fff8ee;
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.intro-copy {
+  max-width: 38rem;
+  margin: 0;
+  color: #e0d1c2;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+app-product-list {
+  display: block;
+  width: min(calc(100% - 2rem), 800px);
+  margin: 2rem auto 1.5rem;
+}
+
+.status-panel {
+  width: min(calc(100% - 2rem), 1100px);
+  min-height: 12rem;
+  margin: 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error-panel {
+  flex-wrap: wrap;
+  color: var(--mat-sys-error);
+}
+
+.error-panel h2 {
+  margin-bottom: 0.3rem;
+  font-size: 1.1rem;
+}
+
+.error-panel p {
+  margin-bottom: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.order-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: auto;
+  padding: 1rem max(1rem, calc((100% - 1100px) / 2)) max(1rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid #533522;
+  background: linear-gradient(105deg, #26160e, #352015);
+  box-shadow: 0 -8px 26px rgb(42 24 14 / 14%);
+}
+
+.order-footer p {
+  margin: 0;
+  color: #f6e8d7;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.review-button {
+  min-height: 48px;
+  flex-shrink: 0;
+  --mat-button-filled-container-color: #c98744;
+  --mat-button-filled-label-text-color: #2b170d;
+  --mat-button-filled-disabled-container-color: #684728;
+  --mat-button-filled-disabled-label-text-color: #f0dfc9;
+  box-shadow: 0 4px 12px rgb(10 6 3 / 28%);
+  transition:
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.review-button:not(:disabled):hover {
+  box-shadow: 0 7px 16px rgb(10 6 3 / 34%);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    width: calc(100% - 1.25rem);
+    min-height: 64px;
+    padding-inline: 0;
+  }
+
+  .header-caption {
+    font-size: 0.64rem;
+  }
+
+  .page-intro {
+    width: calc(100% - 1.25rem);
+    padding-block: 1.5rem 1.6rem;
+  }
+
+  app-product-list {
+    width: calc(100% - 1.25rem);
+    margin-block: 1.25rem 1.5rem;
+  }
+
+  .status-panel {
+    width: calc(100% - 1.25rem);
+  }
+
+  .order-footer {
+    position: static;
+    margin-top: 1rem;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-inline: 1rem;
+  }
+
+  .order-footer.has-selection {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+  }
+
+  .order-shell.has-selection app-product-list {
+    padding-bottom: 7rem;
+  }
+
+  .order-footer p {
+    text-align: center;
+  }
+}

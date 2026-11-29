@@ -1,0 +1,47 @@
+<mat-card
+  appearance="outlined"
+  class="product-card"
+  [class.has-order]="quantities().packageQuantity > 0 || quantities().unitQuantity > 0"
+>
+  <mat-card-content>
+    <div class="product-info">
+      @if (product().category) {
+        <p class="product-category">{{ product().category }}</p>
+      }
+      <h2>{{ product().name }}</h2>
+    </div>
+
+    <div class="quantity-fields">
+      @if (product().orderTypes.includes(orderType.Package)) {
+        <mat-form-field class="package-field" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Κιβώτια</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            [attr.aria-label]="product().name + ' - ποσότητα σε κιβώτια'"
+            [value]="quantities().packageQuantity"
+            (input)="onQuantityInput(orderType.Package, $event)"
+          />
+        </mat-form-field>
+      }
+      @if (product().orderTypes.includes(orderType.Unit)) {
+        <mat-form-field class="unit-field" appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Τεμάχια</mat-label>
+          <input
+            matInput
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            [attr.aria-label]="product().name + ' - ποσότητα σε τεμάχια'"
+            [value]="quantities().unitQuantity"
+            (input)="onQuantityInput(orderType.Unit, $event)"
+          />
+        </mat-form-field>
+      }
+    </div>
+  </mat-card-content>
+</mat-card>

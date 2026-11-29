@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.product-card {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d9b791;
+  border-left: 4px solid #b87535;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #fffdf9, #fff4e4);
+  box-shadow: 0 5px 16px rgb(76 45 24 / 8%);
+}
+
+.product-card.has-order {
+  border-color: #bd7942;
+  border-left-color: #82502a;
+  background: linear-gradient(115deg, #fff5e5, #ffe7c6);
+  box-shadow: 0 6px 20px rgb(87 47 20 / 14%);
+}
+
+mat-card-content {
+  min-height: 92px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.product-info {
+  min-width: 0;
+}
+
+.product-category {
+  display: inline-flex;
+  margin: 0 0 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #f0dfc7;
+  color: #70411f;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0;
+  color: var(--mat-sys-on-surface);
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.quantity-fields {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+}
+
+mat-form-field {
+  width: 128px;
+}
+
+.package-field {
+  --mdc-outlined-text-field-focus-outline-color: #a96327;
+  --mdc-outlined-text-field-focus-label-text-color: #8d4e1b;
+  --mdc-outlined-text-field-outline-color: #c69a6b;
+}
+
+.unit-field {
+  --mdc-outlined-text-field-focus-outline-color: #007a55;
+  --mdc-outlined-text-field-focus-label-text-color: #006344;
+  --mdc-outlined-text-field-outline-color: #7eaa94;
+}
+
+@media (max-width: 600px) {
+  mat-card-content {
+    width: 100%;
+    box-sizing: border-box;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .quantity-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 0.5rem;
+  }
+
+  mat-form-field {
+    width: 100%;
+    min-width: 0;
+  }
+
+  h2 {
+    overflow-wrap: anywhere;
+  }
+}

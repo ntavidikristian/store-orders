@@ -1,0 +1,32 @@
+[
+  {
+    "id": "espresso-beans",
+    "name": "Καφές espresso 1kg",
+    "category": "Καφές",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "filter-coffee",
+    "name": "Καφές φίλτρου 250g",
+    "category": "Καφές",
+    "orderTypes": ["package"]
+  },
+  {
+    "id": "decaf-coffee",
+    "name": "Καφές espresso χωρίς καφεΐνη 250g",
+    "category": "Καφές",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "paper-cups",
+    "name": "Χάρτινα ποτήρια καφέ",
+    "category": "Αναλώσιμα",
+    "orderTypes": ["package"]
+  },
+  {
+    "id": "ceramic-cup",
+    "name": "Κεραμική κούπα Langano",
+    "category": "Αξεσουάρ",
+    "orderTypes": ["unit"]
+  }
+]

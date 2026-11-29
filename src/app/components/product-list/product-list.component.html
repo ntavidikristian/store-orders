@@ -1,0 +1,16 @@
+<section class="product-list" aria-labelledby="catalog-heading">
+  <div class="list-heading">
+    <h2 id="catalog-heading">Τα προϊόντα μας</h2>
+    <p>Οι ποσότητες ξεκινούν από το μηδέν.</p>
+  </div>
+
+  <div class="product-items">
+    @for (product of products(); track product.id) {
+      <app-product-card
+        [product]="product"
+        [quantities]="productQuantities(product.id)"
+        (quantityChanged)="quantityChanged.emit($event)"
+      />
+    }
+  </div>
+</section>

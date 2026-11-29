@@ -1,0 +1,43 @@
+.product-list {
+  padding-bottom: 1.5rem;
+}
+
+.list-heading {
+  margin-bottom: 0;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 12px 12px 0 0;
+  background: #2b190f;
+}
+
+h2 {
+  margin: 0;
+  color: #f5e8d9;
+  font-family: var(--mat-sys-body-medium-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.list-heading p {
+  margin: 0;
+  color: #c99a6b;
+  font-size: 0.8rem;
+}
+
+.product-items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+}
