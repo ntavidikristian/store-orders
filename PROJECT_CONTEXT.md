@@ -21,7 +21,7 @@ Keep the current scope simple:
 - `Product.orderTypes` uses the values `package` and `unit`. `category` may remain in catalog data, but **do not show product categories on the cards**.
 - `App` owns catalog loading, quantity state, selected-order derivation, and opening the review dialog.
 - Product list and card are separate components. Keep product-specific rendering and quantity controls in the card component.
-- The review dialog shows the selected product/quantity lines, creates a PDF with jsPDF, embeds the local Noto Sans Greek font, displays a preview, and offers a download.
+- The review dialog shows the selected product/quantity lines, creates a PDF with jsPDF, embeds the local Noto Sans Greek font, displays a preview, and offers a download. When file-based Web Share is supported, it also offers sharing the PDF through the device share sheet so the user can choose an email app.
 - The PDF must render Greek correctly. The font is under `public/fonts/`; its OFL license is `public/fonts/OFL.txt`.
 
 Useful files:

@@ -38,10 +38,26 @@
       title="Προεπισκόπηση αρχείου παραγγελίας PDF"
     ></iframe>
   }
+
+  @if (shareError()) {
+    <p class="share-error" role="alert">{{ shareError() }}</p>
+  }
+  @if (canSharePdf()) {
+    <p class="share-hint">
+      Θα ανοίξει το μενού κοινοποίησης της συσκευής. Επιλέξτε την εφαρμογή email για να στείλετε το
+      PDF.
+    </p>
+  }
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
   <button matButton="outlined" type="button" (click)="close()">Κλείσιμο</button>
+  @if (canSharePdf()) {
+    <button class="share-button" matButton="outlined" type="button" (click)="sharePdf()">
+      <mat-icon aria-hidden="true">mail</mat-icon>
+      Αποστολή με email
+    </button>
+  }
   @if (pdfUrl()) {
     <a matButton="filled" [href]="pdfUrl()" [download]="fileName">
       <mat-icon aria-hidden="true">download</mat-icon>
