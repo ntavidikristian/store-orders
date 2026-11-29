@@ -104,6 +104,10 @@ export class App implements OnInit {
     this.quantities.set(nextQuantities);
   }
 
+  protected clearSelections(): void {
+    this.quantities.set(new Map());
+  }
+
   protected reviewOrder(): void {
     const items = this.orderItems();
     if (items.length === 0) {

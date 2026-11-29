@@ -53,15 +53,23 @@
         παραγγελία
       }
     </p>
-    <button
-      matButton="filled"
-      class="review-button"
-      type="button"
-      [disabled]="orderItems().length === 0 || loading() || !!loadError()"
-      (click)="reviewOrder()"
-    >
-      <mat-icon aria-hidden="true">picture_as_pdf</mat-icon>
-      Προεπισκόπηση παραγγελίας
-    </button>
+    <div class="order-actions">
+      @if (orderItems().length > 0) {
+        <button matButton="outlined" class="clear-button" type="button" (click)="clearSelections()">
+          <mat-icon aria-hidden="true">delete_sweep</mat-icon>
+          Καθαρισμός επιλογών
+        </button>
+      }
+      <button
+        matButton="filled"
+        class="review-button"
+        type="button"
+        [disabled]="orderItems().length === 0 || loading() || !!loadError()"
+        (click)="reviewOrder()"
+      >
+        <mat-icon aria-hidden="true">picture_as_pdf</mat-icon>
+        Προεπισκόπηση παραγγελίας
+      </button>
+    </div>
   </footer>
 </main>

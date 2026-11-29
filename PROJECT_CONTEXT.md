@@ -43,6 +43,7 @@ Useful files:
 - Do not display category labels on product cards, even when the data has a category.
 - Display product names in uppercase on cards, in order review, and in the PDF; keep the catalog's stored names unchanged.
 - Package fields use a box icon and amber accents; unit fields use a shopping-bag icon and green accents.
+- Show a clear-all action when there are selected quantities; clearing returns all fields to blank.
 - Keep the order review action visually clear, including its disabled state.
 - Preserve the responsive layout. Mobile layouts have been checked down to 320px; avoid horizontal overflow. Quantity fields should stack into a responsive grid, and the footer should not obscure the catalog when no order is selected.
 - Use Angular Material components and the existing jsPDF dependency rather than adding replacements.
