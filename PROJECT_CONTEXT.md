@@ -41,6 +41,7 @@ Useful files:
 - The header/intro and order footer are dark espresso bands; the catalog background is warm and light.
 - Product cards should be white to stand apart from the catalog background. A selected card may keep its warmer highlighted treatment.
 - Do not display category labels on product cards, even when the data has a category.
+- Display product names in uppercase on cards, in order review, and in the PDF; keep the catalog's stored names unchanged.
 - Package fields use a box icon and amber accents; unit fields use a shopping-bag icon and green accents.
 - Keep the order review action visually clear, including its disabled state.
 - Preserve the responsive layout. Mobile layouts have been checked down to 320px; avoid horizontal overflow. Quantity fields should stack into a responsive grid, and the footer should not obscure the catalog when no order is selected.

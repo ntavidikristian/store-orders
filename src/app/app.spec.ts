@@ -35,6 +35,11 @@ describe('App', () => {
     const element = fixture.nativeElement as HTMLElement;
     expect(element.querySelector('h1')?.textContent).toContain('Η παραγγελία σας');
     expect(element.textContent).toContain('Καφές espresso');
+    expect(
+      Array.from(element.querySelectorAll<HTMLInputElement>('input[type="number"]')).map(
+        (input) => input.value,
+      ),
+    ).toEqual(['', '']);
     expect(element.querySelector('button.review-button')?.hasAttribute('disabled')).toBe(true);
   });
 

@@ -61,7 +61,8 @@ export class OrderPdfService {
 
     addHeader();
     for (const [index, item] of items.entries()) {
-      const nameLines = document.splitTextToSize(item.productName, productColumnWidth);
+      const productName = item.productName.toLocaleUpperCase('el-GR');
+      const nameLines = document.splitTextToSize(productName, productColumnWidth);
       const rowHeight = Math.max(10, nameLines.length * 5 + 4);
       if (y + rowHeight > pageHeight - PAGE_MARGIN - 10) {
         document.addPage();

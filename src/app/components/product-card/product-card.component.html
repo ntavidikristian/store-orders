@@ -20,7 +20,7 @@
             step="1"
             inputmode="numeric"
             [attr.aria-label]="product().name + ' - ποσότητα σε κιβώτια'"
-            [value]="quantities().packageQuantity"
+            [value]="quantities().packageQuantity === 0 ? '' : quantities().packageQuantity"
             (input)="onQuantityInput(orderType.Package, $event)"
           />
         </mat-form-field>
@@ -36,7 +36,7 @@
             step="1"
             inputmode="numeric"
             [attr.aria-label]="product().name + ' - ποσότητα σε τεμάχια'"
-            [value]="quantities().unitQuantity"
+            [value]="quantities().unitQuantity === 0 ? '' : quantities().unitQuantity"
             (input)="onQuantityInput(orderType.Unit, $event)"
           />
         </mat-form-field>
