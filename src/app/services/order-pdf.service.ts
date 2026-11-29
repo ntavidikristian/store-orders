@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { OrderItem } from '../models/product.model';
 
-const FONT_PATH = '/fonts/NotoSans-Greek.ttf';
+const FONT_PATH = 'fonts/NotoSans-Greek.ttf';
 const FONT_NAME = 'NotoSansGreek';
 const PAGE_MARGIN = 16;
 

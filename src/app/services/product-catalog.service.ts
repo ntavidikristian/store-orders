@@ -8,7 +8,7 @@ export class ProductCatalogService {
   private readonly http = inject(HttpClient);
 
   loadProducts(): Observable<Product[]> {
-    return this.http.get<unknown>('/products.json').pipe(map(parseProducts));
+    return this.http.get<unknown>('products.json').pipe(map(parseProducts));
   }
 }
 

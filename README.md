@@ -38,6 +38,13 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+## Deploying to GitHub Pages
+
+The GitHub Actions workflow builds and deploys this app when changes are pushed to `main`.
+In the repository settings, go to **Pages** and set **Build and deployment → Source** to
+**GitHub Actions**. The workflow publishes the site at
+`https://ntavidik.github.io/store-orders/`.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

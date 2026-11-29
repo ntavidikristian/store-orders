@@ -22,7 +22,7 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
-    const request = httpTesting.expectOne('/products.json');
+    const request = httpTesting.expectOne('products.json');
     request.flush([
       {
         id: 'espresso',
@@ -41,7 +41,7 @@ describe('App', () => {
   it('enables order review after a positive quantity is entered', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    httpTesting.expectOne('/products.json').flush([
+    httpTesting.expectOne('products.json').flush([
       {
         id: 'espresso',
         name: 'Καφές espresso',
