@@ -5,9 +5,6 @@
 >
   <mat-card-content>
     <div class="product-info">
-      @if (product().category) {
-        <p class="product-category">{{ product().category }}</p>
-      }
       <h2>{{ product().name }}</h2>
     </div>
 
@@ -15,6 +12,7 @@
       @if (product().orderTypes.includes(orderType.Package)) {
         <mat-form-field class="package-field" appearance="outline" subscriptSizing="dynamic">
           <mat-label>Κιβώτια</mat-label>
+          <mat-icon matPrefix aria-hidden="true">inventory_2</mat-icon>
           <input
             matInput
             type="number"
@@ -30,6 +28,7 @@
       @if (product().orderTypes.includes(orderType.Unit)) {
         <mat-form-field class="unit-field" appearance="outline" subscriptSizing="dynamic">
           <mat-label>Τεμάχια</mat-label>
+          <mat-icon matPrefix aria-hidden="true">shopping_bag</mat-icon>
           <input
             matInput
             type="number"

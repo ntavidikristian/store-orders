@@ -6,11 +6,11 @@
 .product-card {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid #d9b791;
+  border: 1px solid #d4c0a8;
   border-left: 4px solid #b87535;
   border-radius: 14px;
-  background: linear-gradient(115deg, #fffdf9, #fff4e4);
-  box-shadow: 0 5px 16px rgb(76 45 24 / 8%);
+  background: #fff;
+  box-shadow: 0 5px 16px rgb(76 45 24 / 12%);
 }
 
 .product-card.has-order {
@@ -31,19 +31,6 @@ mat-card-content {
 
 .product-info {
   min-width: 0;
-}
-
-.product-category {
-  display: inline-flex;
-  margin: 0 0 0.35rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: #f0dfc7;
-  color: #70411f;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 h2 {
@@ -71,10 +58,18 @@ mat-form-field {
   --mdc-outlined-text-field-outline-color: #c69a6b;
 }
 
+.package-field mat-icon[matprefix] {
+  color: #a96327;
+}
+
 .unit-field {
   --mdc-outlined-text-field-focus-outline-color: #007a55;
   --mdc-outlined-text-field-focus-label-text-color: #006344;
   --mdc-outlined-text-field-outline-color: #7eaa94;
+}
+
+.unit-field mat-icon[matprefix] {
+  color: #007a55;
 }
 
 @media (max-width: 600px) {

@@ -1,12 +1,13 @@
 import { Component, input, output } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Product, ProductOrderType, QuantityChange } from '../../models/product.model';
 
 @Component({
   selector: 'app-product-card',
-  imports: [MatCardModule, MatFormFieldModule, MatInputModule],
+  imports: [MatCardModule, MatFormFieldModule, MatIconModule, MatInputModule],
   templateUrl: './product-card.component.html',
   styleUrl: './product-card.component.scss',
 })

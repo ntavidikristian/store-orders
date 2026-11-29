@@ -2,6 +2,8 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
+For the app's product requirements, design decisions, and implementation map, see [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md). It is intended as a short handoff document for future development sessions.
+
 ## Development server
 
 To start a local development server, run:
