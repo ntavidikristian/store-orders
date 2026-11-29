@@ -20,6 +20,12 @@ export interface OrderItem extends ProductQuantities {
   productName: string;
 }
 
+export interface OrderReviewData {
+  items: OrderItem[];
+  storeName: string;
+  deliveryDate: string;
+}
+
 export interface QuantityChange {
   productId: string;
   orderType: ProductOrderType;

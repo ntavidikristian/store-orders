@@ -17,6 +17,38 @@
     </section>
   </div>
 
+  <section class="order-details" aria-label="Στοιχεία παραγγελίας">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Όνομα καταστήματος</mat-label>
+      <input
+        matInput
+        type="text"
+        name="storeName"
+        autocomplete="organization"
+        required
+        [value]="storeName()"
+        (input)="updateStoreName($event)"
+      />
+    </mat-form-field>
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Ημερομηνία παράδοσης</mat-label>
+      <input
+        matInput
+        [matDatepicker]="deliveryDatepicker"
+        name="deliveryDate"
+        required
+        [value]="deliveryDate()"
+        (dateChange)="updateDeliveryDate($event)"
+      />
+      <mat-datepicker-toggle
+        matIconSuffix
+        [for]="deliveryDatepicker"
+        aria-label="Άνοιγμα ημερολογίου"
+      />
+      <mat-datepicker #deliveryDatepicker />
+    </mat-form-field>
+  </section>
+
   @if (loading()) {
     <section class="status-panel" aria-live="polite">
       <mat-spinner diameter="36" />
@@ -64,7 +96,7 @@
         matButton="filled"
         class="review-button"
         type="button"
-        [disabled]="orderItems().length === 0 || loading() || !!loadError()"
+        [disabled]="!canReviewOrder()"
         (click)="reviewOrder()"
       >
         <mat-icon aria-hidden="true">picture_as_pdf</mat-icon>

@@ -2,7 +2,7 @@
 
 <mat-dialog-content class="review-content">
   <section class="order-lines" aria-label="Προϊόντα παραγγελίας">
-    @for (item of items; track item.productId) {
+    @for (item of order.items; track item.productId) {
       <div class="order-line">
         <span class="item-name">{{ item.productName }}</span>
         <span class="item-quantities">

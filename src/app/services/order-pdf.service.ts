@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { OrderItem } from '../models/product.model';
+import { OrderReviewData } from '../models/product.model';
 
 const FONT_PATH = 'fonts/NotoSans-Greek.ttf';
 const FONT_NAME = 'NotoSansGreek';
@@ -7,10 +7,15 @@ const PAGE_MARGIN = 16;
 
 @Injectable({ providedIn: 'root' })
 export class OrderPdfService {
-  async createOrderPdf(items: OrderItem[]): Promise<Blob> {
-    if (items.length === 0) {
+  async createOrderPdf(order: OrderReviewData): Promise<Blob> {
+    if (order.items.length === 0) {
       throw new Error('Η παραγγελία δεν περιέχει προϊόντα.');
     }
+    const storeName = order.storeName.trim();
+    if (!storeName) {
+      throw new Error('Συμπληρώστε το όνομα του καταστήματος.');
+    }
+    const deliveryDate = formatDeliveryDate(order.deliveryDate);
 
     const fontResponse = await fetch(FONT_PATH);
     if (!fontResponse.ok) {
@@ -40,12 +45,14 @@ export class OrderPdfService {
       y += 7;
       document.setFontSize(9);
       document.setTextColor(125, 99, 78);
-      document.text(
-        `Ημερομηνία: ${new Intl.DateTimeFormat('el-GR').format(new Date())}`,
-        PAGE_MARGIN,
-        y,
+      const storeLines = document.splitTextToSize(
+        `Κατάστημα: ${storeName}`,
+        pageWidth - PAGE_MARGIN * 2,
       );
-      y += 10;
+      document.text(storeLines, PAGE_MARGIN, y);
+      y += storeLines.length * 5 + 2;
+      document.text(`Ημερομηνία παράδοσης: ${deliveryDate}`, PAGE_MARGIN, y);
+      y += 9;
 
       document.setFillColor(43, 25, 15);
       document.rect(PAGE_MARGIN, y, pageWidth - PAGE_MARGIN * 2, 9, 'F');
@@ -60,7 +67,7 @@ export class OrderPdfService {
     };
 
     addHeader();
-    for (const [index, item] of items.entries()) {
+    for (const [index, item] of order.items.entries()) {
       const productName = item.productName.toLocaleUpperCase('el-GR');
       const nameLines = document.splitTextToSize(productName, productColumnWidth);
       const rowHeight = Math.max(10, nameLines.length * 5 + 4);
@@ -108,6 +115,23 @@ export class OrderPdfService {
 
     return document.output('blob');
   }
+}
+
+function formatDeliveryDate(value: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    throw new Error('Επιλέξτε έγκυρη ημερομηνία παράδοσης.');
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    throw new Error('Επιλέξτε έγκυρη ημερομηνία παράδοσης.');
+  }
+
+  return new Intl.DateTimeFormat('el-GR').format(date);
 }
 
 function toBase64(buffer: ArrayBuffer): string {

@@ -2,28 +2,42 @@ import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angula
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import {
+  MatDatepickerInputEvent,
+  MatDatepickerIntl,
+  MatDatepickerModule,
+} from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ProductListComponent } from './components/product-list/product-list.component';
 import { OrderReviewDialogComponent } from './components/order-review-dialog/order-review-dialog.component';
 import { ProductCatalogService } from './services/product-catalog.service';
+import { GreekDatepickerIntl } from './greek-datepicker-intl';
 import {
   OrderItem,
+  OrderReviewData,
   Product,
   ProductOrderType,
   ProductQuantities,
   QuantityChange,
 } from './models/product.model';
+import { formatDateForInput, nextWeekdayDate } from './utils/next-weekday-date';
 
 @Component({
   imports: [
     MatButtonModule,
+    MatDatepickerModule,
     MatDialogModule,
+    MatFormFieldModule,
     MatIconModule,
+    MatInputModule,
     MatProgressSpinnerModule,
     ProductListComponent,
   ],
   selector: 'app-root',
+  providers: [{ provide: MatDatepickerIntl, useClass: GreekDatepickerIntl }],
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
@@ -36,6 +50,8 @@ export class App implements OnInit {
   protected readonly loading = signal(true);
   protected readonly loadError = signal<string | null>(null);
   protected readonly quantities = signal(new Map<string, ProductQuantities>());
+  protected readonly storeName = signal('');
+  protected readonly deliveryDate = signal<Date | null>(nextWeekdayDate());
   protected readonly orderItems = computed<OrderItem[]>(() =>
     this.products()
       .map((product) => {
@@ -48,6 +64,14 @@ export class App implements OnInit {
         };
       })
       .filter((item) => item.packageQuantity > 0 || item.unitQuantity > 0),
+  );
+  protected readonly canReviewOrder = computed(
+    () =>
+      this.orderItems().length > 0 &&
+      this.storeName().trim().length > 0 &&
+      this.deliveryDate() !== null &&
+      !this.loading() &&
+      this.loadError() === null,
   );
 
   ngOnInit(): void {
@@ -104,18 +128,34 @@ export class App implements OnInit {
     this.quantities.set(nextQuantities);
   }
 
+  protected updateStoreName(event: Event): void {
+    const input = event.target;
+    if (input instanceof HTMLInputElement) {
+      this.storeName.set(input.value);
+    }
+  }
+
+  protected updateDeliveryDate(event: MatDatepickerInputEvent<Date>): void {
+    this.deliveryDate.set(event.value);
+  }
+
   protected clearSelections(): void {
     this.quantities.set(new Map());
   }
 
   protected reviewOrder(): void {
-    const items = this.orderItems();
-    if (items.length === 0) {
+    const deliveryDate = this.deliveryDate();
+    if (!this.canReviewOrder() || deliveryDate === null) {
       return;
     }
 
+    const data: OrderReviewData = {
+      items: this.orderItems(),
+      storeName: this.storeName().trim(),
+      deliveryDate: formatDateForInput(deliveryDate),
+    };
     this.dialog.open(OrderReviewDialogComponent, {
-      data: items,
+      data,
       width: 'min(980px, 96vw)',
       maxWidth: '96vw',
     });

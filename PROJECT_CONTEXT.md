@@ -11,7 +11,8 @@ Keep the current scope simple:
 - Product orders have no prices or totals.
 - A product can be ordered by package (`Κιβώτιο` / `Κιβώτια`), by unit (`Τεμάχιο` / `Τεμάχια`), or by both.
 - Quantities are entered directly as non-negative whole numbers.
-- The PDF lists product names and selected package/unit quantities only.
+- Store name and delivery date are required order details; both also appear in the PDF.
+- The PDF has no prices or totals.
 - The product catalog is currently a local JSON file; do not assume there is a backend.
 
 ## Current behavior and architecture
@@ -44,6 +45,9 @@ Useful files:
 - Display product names in uppercase on cards, in order review, and in the PDF; keep the catalog's stored names unchanged.
 - Package fields use a box icon and amber accents; unit fields use a shopping-bag icon and green accents.
 - Show a clear-all action when there are selected quantities; clearing returns all fields to blank.
+- The clear-all action resets product quantities only; it must preserve the store name and delivery date.
+- The store-name field uses browser-native organization autocomplete. The delivery date defaults to the next weekday (Monday–Friday); public holidays are not currently excluded.
+- Use Angular Material's datepicker for the delivery date and keep its locale Greek (`el-GR`).
 - Keep the order review action visually clear, including its disabled state.
 - Preserve the responsive layout. Mobile layouts have been checked down to 320px; avoid horizontal overflow. Quantity fields should stack into a responsive grid, and the footer should not obscure the catalog when no order is selected.
 - Use Angular Material components and the existing jsPDF dependency rather than adding replacements.

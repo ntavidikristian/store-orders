@@ -4,7 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { OrderItem } from '../../models/product.model';
+import { OrderReviewData } from '../../models/product.model';
 import { OrderPdfService } from '../../services/order-pdf.service';
 
 @Component({
@@ -14,7 +14,7 @@ import { OrderPdfService } from '../../services/order-pdf.service';
   styleUrl: './order-review-dialog.component.scss',
 })
 export class OrderReviewDialogComponent implements OnInit, OnDestroy {
-  protected readonly items = inject<OrderItem[]>(MAT_DIALOG_DATA);
+  protected readonly order = inject<OrderReviewData>(MAT_DIALOG_DATA);
   protected readonly pdfUrl = signal<string | null>(null);
   protected readonly pdfError = signal<string | null>(null);
   protected readonly pdfLoading = signal(true);
@@ -43,7 +43,7 @@ export class OrderReviewDialogComponent implements OnInit, OnDestroy {
     this.pdfLoading.set(true);
     this.pdfError.set(null);
     try {
-      const blob = await this.pdfService.createOrderPdf(this.items);
+      const blob = await this.pdfService.createOrderPdf(this.order);
       const previousUrl = this.pdfUrl();
       if (previousUrl) {
         URL.revokeObjectURL(previousUrl);
