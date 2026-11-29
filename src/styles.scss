@@ -4,16 +4,107 @@
 // Learn more about theming and how to use it for your application's
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
+@use 'sass:map';
+
+$langano-primary-palette: map.deep-merge(
+  mat.$orange-palette,
+  (
+    0: #000000,
+    10: #2a160c,
+    20: #42291b,
+    25: #503322,
+    30: #5f3d28,
+    35: #6d4730,
+    40: #7c5237,
+    50: #9b6849,
+    60: #b98261,
+    70: #d69c79,
+    80: #f4b793,
+    90: #ffdcc8,
+    95: #ffede3,
+    98: #fff8f4,
+    99: #fffbff,
+    100: #ffffff,
+    secondary: (
+      0: #000000,
+      10: #2c1b13,
+      20: #493126,
+      25: #563c30,
+      30: #63473a,
+      35: #705346,
+      40: #7d5f52,
+      50: #987768,
+      60: #b39080,
+      70: #d0aa99,
+      80: #edc4b2,
+      90: #ffdccb,
+      95: #ffede5,
+      98: #fff8f5,
+      99: #fffbff,
+      100: #ffffff,
+    ),
+    neutral: (
+      0: #000000,
+      4: #17110e,
+      6: #1d1714,
+      10: #251a15,
+      12: #2b201a,
+      17: #382b24,
+      20: #40332b,
+      22: #473930,
+      24: #4b3d34,
+      25: #4e4036,
+      30: #5b4b42,
+      35: #66564d,
+      40: #74645a,
+      50: #8d7c72,
+      60: #a7958b,
+      70: #c2afa5,
+      80: #dec9be,
+      87: #eddbd0,
+      90: #f5dfd4,
+      92: #f7e5db,
+      94: #faebe2,
+      95: #fceee5,
+      96: #fdf2e9,
+      98: #fff8f4,
+      99: #fffbff,
+      100: #ffffff,
+    ),
+    neutral-variant: (
+      0: #000000,
+      10: #2a1b14,
+      20: #43332b,
+      25: #4f3e35,
+      30: #5b4940,
+      35: #67554b,
+      40: #746157,
+      50: #8e796e,
+      60: #a99488,
+      70: #c5aea2,
+      80: #e1c9bc,
+      90: #fedacc,
+      95: #ffede4,
+      98: #fff8f5,
+      99: #fffbff,
+      100: #ffffff,
+    ),
+  )
+);
 
 html {
   height: 100%;
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        theme-type: light,
+        primary: $langano-primary-palette,
+        tertiary: mat.$green-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: ('Trebuchet MS', Arial, sans-serif),
+        brand-family: (Georgia, serif),
+      ),
       density: 0,
     )
   );
