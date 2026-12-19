@@ -1,32 +1,357 @@
 [
   {
-    "id": "espresso-beans",
-    "name": "Καφές espresso 1kg",
-    "category": "Καφές",
+    "id": "coffee-espresso",
+    "name": "ΚΑΦΕΣ ESPRESSO",
     "orderTypes": ["package", "unit"]
   },
   {
-    "id": "filter-coffee",
-    "name": "Καφές φίλτρου 250g",
-    "category": "Καφές",
-    "orderTypes": ["package"]
-  },
-  {
-    "id": "decaf-coffee",
-    "name": "Καφές espresso χωρίς καφεΐνη 250g",
-    "category": "Καφές",
+    "id": "coffee-espresso-decaf",
+    "name": "ΚΑΦΕΣ ESPRESSO DECAF",
     "orderTypes": ["package", "unit"]
   },
   {
-    "id": "paper-cups",
-    "name": "Χάρτινα ποτήρια καφέ",
-    "category": "Αναλώσιμα",
-    "orderTypes": ["package"]
+    "id": "coffee-filter",
+    "name": "ΚΑΦΕ ΦΙΛΤΡΟΥ",
+    "orderTypes": ["package", "unit"]
   },
   {
-    "id": "ceramic-cup",
-    "name": "Κεραμική κούπα Langano",
-    "category": "Αξεσουάρ",
-    "orderTypes": ["unit"]
+    "id": "coffee-instant",
+    "name": "ΣΤΙΓΜΙΑΙΟΣ ΚΑΦΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "coffee-instant-decaf",
+    "name": "ΣΤΙΓΜΙΑΙΟΣ ΚΑΦΕΣ DECAF",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "coffee-greek",
+    "name": "ΕΛΛΗΝΙΚΟΣ ΚΑΦΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "sugar-white",
+    "name": "ΖΑΧΑΡΗ ΛΕΥΚΗ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "sugar-brown",
+    "name": "ΖΑΧΑΡΗ ΚΑΣΤΑΝΗ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "stevia",
+    "name": "STEVIA",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "sweetener-500",
+    "name": "ΖΑΧΑΡΙΝΗ 500 ΤΕΜ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "chocolate-drink",
+    "name": "ΣΟΚΟΛΑΤΑ ΡΟΦΗΜΑ 1kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "white-chocolate-drink",
+    "name": "ΣΟΚΟΛΑΤΑ ΛΕΥΚΗ ΡΟΦΗΜΑ 1kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-black",
+    "name": "ΤΣΑΙ ΜΑΥΡΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-green",
+    "name": "ΤΣΑΙ ΠΡΑΣΙΝΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-raspberry",
+    "name": "ΤΣΑΙ ΒΑΤΟΜΟΥΡΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-ginger",
+    "name": "ΤΣΑΙ ΤΖΙΝΤΖΕΡ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-bergamot",
+    "name": "ΤΣΑΙ ΠΕΡΓΑΜΟΝΤΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tea-pomegranate-passion-fruit",
+    "name": "ΤΣΑΙ ΡΟΔΙ - ΦΡΟΥΤΑ ΤΟΥ ΠΑΘΟΥΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "chamomile",
+    "name": "ΧΑΜΟΜΗΛΙ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "honey-sticks",
+    "name": "ΣΤΙΚ ΜΕΛΙΟΥ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "white-sugar-sticks",
+    "name": "ΣΤΙΚ ΖΑΧΑΡΗ ΛΕΥΚΗ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "brown-sugar-sticks",
+    "name": "ΣΤΙΚ ΖΑΧΑΡΗ ΚΑΣΤΑΝΗ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cups-4oz-espresso",
+    "name": "ΠΟΤΗΡΙΑ 4oz (espresso)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cups-8oz-espresso",
+    "name": "ΠΟΤΗΡΙΑ 8oz (espresso)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cups-12oz-cappuccino",
+    "name": "ΠΟΤΗΡΙΑ 12oz (cappuccino)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cups-16oz-freddo",
+    "name": "ΠΟΤΗΡΙΑ 16oz (freddo espresso-cap)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "lids-sippy-8-12oz",
+    "name": "ΚΑΠΑΚΙ ΠΙΠΙΛΑ 8-12oz (cappuccino)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "lids-sippy-16oz",
+    "name": "ΚΑΠΑΚΙ ΠΙΠΙΛΑ 16oz (ζεστό-κρύο cap)",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "lids-dome",
+    "name": "ΚΑΠΑΚΙ ΜΠΟΜΠΕ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "straws-short",
+    "name": "ΚΑΛΑΜΑΚΙ ΚΟΝΤΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "straws-straight",
+    "name": "ΚΑΛΑΜΑΚΙ ΙΣΙΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "straws-granita",
+    "name": "ΚΑΛΑΜΑΚΙ ΓΡΑΝΙΤΑΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "breadsticks-wholegrain-3kg",
+    "name": "ΚΡΙΤΣΙΝΟΚΟΥΛΟΥΡΑ ΟΛΙΚΗΣ 3kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "breadsticks-sunflower-3kg",
+    "name": "ΚΡΙΤΣΙΝΟΚΟΥΛΟΥΡΑ ΗΛΙΟΣΠΟΡΟΥ 3kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tsoureki-plain",
+    "name": "ΤΣΟΥΡΕΚΙ ΑΠΛΟ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "tsoureki-praline",
+    "name": "ΤΣΟΥΡΕΚΙ ΓΕΜΙΣΗ ΠΡΑΛΙΝΑ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cereal-bars-yogurt",
+    "name": "ΜΠΑΡΕΣ ΔΗΜΗΤΡΙΑΚΩΝ ΜΕ ΓΙΑΟΥΡΤΙ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cereal-bars-chocolate-coated",
+    "name": "ΜΠΑΡΕΣ ΔΗΜΗΤΡΙΑΚΩΝ ΕΠΙΚΑΛΥΨΗ ΣΟΚ.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cereal-bars-chocolate-chips",
+    "name": "ΜΠΑΡΕΣ ΔΗΜΗΤΡΙΑΚΩΝ ΚΟΜΜΑΤΑΚΙΑ ΣΟΚ.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cereal-bars-cranberry",
+    "name": "ΜΠΑΡΕΣ ΔΗΜΗΤΡΙΑΚΩΝ ΚΡΑΝΜΠΕΡΙ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cereal-bars-blueberry",
+    "name": "ΜΠΑΡΕΣ ΔΗΜΗΤΡΙΑΚΩΝ ΜΠΛΟΥΜΠΕΡΙ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "protein-bars-caramel",
+    "name": "ΜΠΑΡΕΣ ΠΡΩΤΕΪΝΗ - ΚΑΡΑΜΕΛΑ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "protein-bars-coconut",
+    "name": "ΜΠΑΡΕΣ ΠΡΩΤΕΪΝΗ - ΚΑΡΥΔΑ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "protein-bars-forest-fruits",
+    "name": "ΜΠΑΡΕΣ ΠΡΩΤΕΪΝΗ - ΦΡΟΥΤΑ ΤΟΥ ΔΑΣΟΥΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "syrup-caramel-1l",
+    "name": "ΣΙΡΟΠΙ ΚΑΡΑΜΕΛΑΣ 1Lt.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "syrup-hazelnut-1l",
+    "name": "ΣΙΡΟΠΙ ΦΟΥΝΤΟΥΚΙΟΥ 1Lt.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "syrup-strawberry-1l",
+    "name": "ΣΙΡΟΠΙ ΦΡΑΟΥΛΑ 1Lt.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "syrup-biscuit-1l",
+    "name": "ΣΙΡΟΠΙ ΜΠΙΣΚΟΤΟ 1Lt.",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "granita-strawberry-5kg",
+    "name": "ΓΡΑΝΙΤΑ ΦΡΑΟΥΛΑ 5kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "granita-lemon-5kg",
+    "name": "ΓΡΑΝΙΤΑ ΛΕΜΟΝΙ 5kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "granita-watermelon-5kg",
+    "name": "ΓΡΑΝΙΤΑ ΚΑΡΠΟΥΖΙ 5kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "granita-mango-5kg",
+    "name": "ΓΡΑΝΙΤΑ ΜΑΝΓΚΟ 5kg",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "machine-cleaner",
+    "name": "ΦΑΡΜΑΚΟ ΜΗΧΑΝΗΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "grinder-cleaning-tablets",
+    "name": "ΧΑΠΙ ΜΥΛΟΥ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "milk-frother-cleaner",
+    "name": "ΦΑΡΜΑΚΟ ΓΑΛΑΤΙΕΡΑΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "ice-machine-cleaner",
+    "name": "ΦΑΡΜΑΚΟ ΠΑΓΟΜΗΧΑΝΗΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "paradise-cookies-sofias",
+    "name": "ΜΠΙΣΚΟΛΑΚΙΑ ΠΑΡΑΔΕΙΣΙΩΝ ΣΟΦΙΑΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "evaporated-milk-410g",
+    "name": "ΓΑΛΑ ΕΒΑΠΟΡΕ 410gr",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "langano-bags",
+    "name": "ΣΑΚΟΥΛΕΣ LANGANO",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "machine-bags",
+    "name": "ΣΑΚΟΥΛΕΣ ΜΗΧΑΝΗΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "bases-double",
+    "name": "ΒΑΣΕΙΣ ΔΙΠΛΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "bases-quadruple",
+    "name": "ΒΑΣΕΙΣ ΤΕΤΡΑΠΛΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "paper-bags-small",
+    "name": "ΧΑΡΤΙΝΕΣ ΣΑΚΟΥΛΕΣ ΜΙΚΡΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "paper-bags-large",
+    "name": "ΧΑΡΤΙΝΕΣ ΣΑΚΟΥΛΕΣ ΜΕΓΑΛΕΣ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "stickers-1000",
+    "name": "ΑΥΤΟΚΟΛΛΗΤΑ 1.000τεμ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "hot-labels",
+    "name": "ΕΤΙΚΕΤΕΣ ΖΕΣΤΟΥ",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "choco-grain",
+    "name": "CHOCO GRAIN",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "cookie-boubouki",
+    "name": "COOKIE BOUBOUKI",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "choco-boubouki",
+    "name": "CHOCO BOUBOUKI",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "healthy-bite",
+    "name": "HEALTHY BITE",
+    "orderTypes": ["package", "unit"]
+  },
+  {
+    "id": "napkins",
+    "name": "ΧΑΡΤΟΠΕΤΣΕΤΕΣ",
+    "orderTypes": ["package", "unit"]
   }
 ]

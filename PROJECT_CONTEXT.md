@@ -17,7 +17,7 @@ Keep the current scope simple:
 
 ## Current behavior and architecture
 
-- `public/products.json` is the sample catalog. The app fetches `/products.json` and validates its shape through `ProductCatalogService`.
+- `public/products.json` is the current catalog, transcribed from the user's order-form image. The app fetches `/products.json` and validates its shape through `ProductCatalogService`.
 - `Product.orderTypes` uses the values `package` and `unit`. `category` may remain in catalog data, but **do not show product categories on the cards**.
 - `App` owns catalog loading, quantity state, selected-order derivation, and opening the review dialog.
 - Product list and card are separate components. Keep product-specific rendering and quantity controls in the card component.
