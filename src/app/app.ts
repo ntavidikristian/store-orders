@@ -1,4 +1,13 @@
-import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
+  ViewChild,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
@@ -46,12 +55,16 @@ export class App implements OnInit {
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
 
+  @ViewChild('storeNameInput') private storeNameInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('deliveryDateInput') private deliveryDateInput?: ElementRef<HTMLInputElement>;
+
   protected readonly products = signal<Product[]>([]);
   protected readonly loading = signal(true);
   protected readonly loadError = signal<string | null>(null);
   protected readonly quantities = signal(new Map<string, ProductQuantities>());
   protected readonly storeName = signal('');
   protected readonly deliveryDate = signal<Date | null>(nextWeekdayDate());
+  protected readonly reviewAttempted = signal(false);
   protected readonly orderItems = computed<OrderItem[]>(() =>
     this.products()
       .map((product) => {
@@ -65,13 +78,27 @@ export class App implements OnInit {
       })
       .filter((item) => item.packageQuantity > 0 || item.unitQuantity > 0),
   );
-  protected readonly canReviewOrder = computed(
-    () =>
-      this.orderItems().length > 0 &&
-      this.storeName().trim().length > 0 &&
-      this.deliveryDate() !== null &&
-      !this.loading() &&
-      this.loadError() === null,
+  protected readonly orderDetailsComplete = computed(
+    () => this.storeName().trim().length > 0 && this.deliveryDate() !== null,
+  );
+  protected readonly missingOrderDetails = computed(() => {
+    const missing: string[] = [];
+    if (this.storeName().trim().length === 0) {
+      missing.push('όνομα καταστήματος');
+    }
+    if (this.deliveryDate() === null) {
+      missing.push('ημερομηνία παράδοσης');
+    }
+    return missing.join(' και ');
+  });
+  protected readonly canAttemptReview = computed(
+    () => this.orderItems().length > 0 && !this.loading() && this.loadError() === null,
+  );
+  protected readonly showStoreNameError = computed(
+    () => this.reviewAttempted() && this.storeName().trim().length === 0,
+  );
+  protected readonly showDeliveryDateError = computed(
+    () => this.reviewAttempted() && this.deliveryDate() === null,
   );
 
   ngOnInit(): void {
@@ -145,7 +172,17 @@ export class App implements OnInit {
 
   protected reviewOrder(): void {
     const deliveryDate = this.deliveryDate();
-    if (!this.canReviewOrder() || deliveryDate === null) {
+    if (!this.canAttemptReview()) {
+      return;
+    }
+
+    this.reviewAttempted.set(true);
+    if (this.storeName().trim().length === 0) {
+      this.storeNameInput?.nativeElement.focus();
+      return;
+    }
+    if (deliveryDate === null) {
+      this.deliveryDateInput?.nativeElement.focus();
       return;
     }
 

@@ -18,35 +18,55 @@
   </div>
 
   <section class="order-details" aria-label="Στοιχεία παραγγελίας">
-    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>Όνομα καταστήματος</mat-label>
-      <input
-        matInput
-        type="text"
-        name="storeName"
-        autocomplete="organization"
-        required
-        [value]="storeName()"
-        (input)="updateStoreName($event)"
-      />
-    </mat-form-field>
-    <mat-form-field appearance="outline" subscriptSizing="dynamic">
-      <mat-label>Ημερομηνία παράδοσης</mat-label>
-      <input
-        matInput
-        [matDatepicker]="deliveryDatepicker"
-        name="deliveryDate"
-        required
-        [value]="deliveryDate()"
-        (dateChange)="updateDeliveryDate($event)"
-      />
-      <mat-datepicker-toggle
-        matIconSuffix
-        [for]="deliveryDatepicker"
-        aria-label="Άνοιγμα ημερολογίου"
-      />
-      <mat-datepicker #deliveryDatepicker />
-    </mat-form-field>
+    <div class="order-detail-field">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Όνομα καταστήματος</mat-label>
+        <input
+          matInput
+          type="text"
+          name="storeName"
+          autocomplete="organization"
+          required
+          #storeNameInput
+          [attr.aria-invalid]="showStoreNameError()"
+          [attr.aria-errormessage]="showStoreNameError() ? 'store-name-error' : null"
+          [value]="storeName()"
+          (input)="updateStoreName($event)"
+        />
+      </mat-form-field>
+      @if (showStoreNameError()) {
+        <p class="field-error" id="store-name-error" role="alert">
+          Συμπληρώστε το όνομα του καταστήματος για να συνεχίσετε.
+        </p>
+      }
+    </div>
+    <div class="order-detail-field">
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Ημερομηνία παράδοσης</mat-label>
+        <input
+          matInput
+          [matDatepicker]="deliveryDatepicker"
+          name="deliveryDate"
+          required
+          #deliveryDateInput
+          [attr.aria-invalid]="showDeliveryDateError()"
+          [attr.aria-errormessage]="showDeliveryDateError() ? 'delivery-date-error' : null"
+          [value]="deliveryDate()"
+          (dateChange)="updateDeliveryDate($event)"
+        />
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="deliveryDatepicker"
+          aria-label="Άνοιγμα ημερολογίου"
+        />
+        <mat-datepicker #deliveryDatepicker />
+      </mat-form-field>
+      @if (showDeliveryDateError()) {
+        <p class="field-error" id="delivery-date-error" role="alert">
+          Επιλέξτε ημερομηνία παράδοσης για να συνεχίσετε.
+        </p>
+      }
+    </div>
   </section>
 
   @if (loading()) {
@@ -85,6 +105,11 @@
         παραγγελία
       }
     </p>
+    @if (orderItems().length > 0 && !orderDetailsComplete()) {
+      <p class="review-hint" role="status">
+        Λείπουν στοιχεία για την προεπισκόπηση: {{ missingOrderDetails() }}.
+      </p>
+    }
     <div class="order-actions">
       @if (orderItems().length > 0) {
         <button matButton="outlined" class="clear-button" type="button" (click)="clearSelections()">
@@ -96,7 +121,7 @@
         matButton="filled"
         class="review-button"
         type="button"
-        [disabled]="!canReviewOrder()"
+        [disabled]="!canAttemptReview()"
         (click)="reviewOrder()"
       >
         <mat-icon aria-hidden="true">picture_as_pdf</mat-icon>

@@ -108,8 +108,17 @@ h1 {
   gap: 0.75rem;
 }
 
-.order-details mat-form-field {
+.order-detail-field {
+  min-width: 0;
+}
+
+.order-detail-field mat-form-field {
   width: 100%;
+}
+
+.field-error {
+  color: var(--mat-sys-error);
+  font-size: 0.75rem;
 }
 
 app-product-list {

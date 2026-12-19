@@ -55,7 +55,7 @@ describe('App', () => {
     expect(element.querySelector('button.review-button')?.hasAttribute('disabled')).toBe(true);
   });
 
-  it('enables order review after a positive quantity is entered', () => {
+  it('explains which required order details are missing when review is requested', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     httpTesting.expectOne('products.json').flush([
@@ -78,13 +78,26 @@ describe('App', () => {
     const reviewButton = fixture.nativeElement.querySelector(
       'button.review-button',
     ) as HTMLButtonElement;
-    expect(reviewButton.disabled).toBe(true);
+    expect(reviewButton.disabled).toBe(false);
+    expect(element.textContent).toContain(
+      'Λείπουν στοιχεία για την προεπισκόπηση: όνομα καταστήματος.',
+    );
+    reviewButton.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance['reviewAttempted']()).toBe(true);
+    expect(fixture.componentInstance['showStoreNameError']()).toBe(true);
+    expect(element.textContent).toContain(
+      'Συμπληρώστε το όνομα του καταστήματος για να συνεχίσετε.',
+    );
+    expect(document.activeElement).toBe(element.querySelector('input[name="storeName"]'));
 
     const storeNameInput = element.querySelector<HTMLInputElement>('input[name="storeName"]')!;
     storeNameInput.value = 'Langano Περιστέρι';
     storeNameInput.dispatchEvent(new Event('input', { bubbles: true }));
     fixture.detectChanges();
-    expect(reviewButton.disabled).toBe(false);
+    expect(element.textContent).not.toContain(
+      'Συμπληρώστε το όνομα του καταστήματος για να συνεχίσετε.',
+    );
 
     const deliveryDateInput = element.querySelector<HTMLInputElement>(
       'input[name="deliveryDate"]',
@@ -93,7 +106,14 @@ describe('App', () => {
     deliveryDateInput.dispatchEvent(new Event('input', { bubbles: true }));
     deliveryDateInput.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
-    expect(reviewButton.disabled).toBe(true);
+    expect(reviewButton.disabled).toBe(false);
+    expect(element.textContent).toContain(
+      'Λείπουν στοιχεία για την προεπισκόπηση: ημερομηνία παράδοσης.',
+    );
+    reviewButton.click();
+    fixture.detectChanges();
+    expect(element.textContent).toContain('Επιλέξτε ημερομηνία παράδοσης για να συνεχίσετε.');
+    expect(document.activeElement).toBe(deliveryDateInput);
 
     expect(fixture.nativeElement.textContent).toContain('1 προϊόν στην παραγγελία');
     expect(
