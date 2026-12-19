@@ -8,7 +8,7 @@
   box-sizing: border-box;
   border: 1px solid #d4c0a8;
   border-left: 4px solid #b87535;
-  border-radius: 14px;
+  border-radius: 12px;
   background: #fff;
   box-shadow: 0 5px 16px rgb(76 45 24 / 12%);
 }
@@ -21,12 +21,12 @@
 }
 
 mat-card-content {
-  min-height: 92px;
-  padding: 1rem 1.15rem;
+  min-height: 68px;
+  padding: 0.55rem 0.8rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
 .product-info {
@@ -37,7 +37,7 @@ h2 {
   margin: 0;
   color: var(--mat-sys-on-surface);
   font-family: Georgia, serif;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
   line-height: 1.35;
   text-transform: uppercase;
@@ -46,11 +46,15 @@ h2 {
 .quantity-fields {
   display: flex;
   flex: 0 0 auto;
-  gap: 0.75rem;
+  gap: 0.4rem;
 }
 
 mat-form-field {
-  width: 128px;
+  width: 104px;
+}
+
+.quantity-label-compact {
+  display: none;
 }
 
 .package-field {
@@ -77,25 +81,53 @@ mat-form-field {
   mat-card-content {
     width: 100%;
     box-sizing: border-box;
-    align-items: stretch;
-    flex-direction: column;
-    gap: 0.9rem;
+    min-height: 64px;
+    align-items: center;
+    flex-direction: row;
+    gap: 0.45rem;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .product-info {
+    flex: 1 1 auto;
   }
 
   .quantity-fields {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-    width: 100%;
-    min-width: 0;
-    gap: 0.5rem;
+    flex: 0 0 auto;
+    gap: 0.3rem;
   }
 
   mat-form-field {
-    width: 100%;
+    width: clamp(84px, 24vw, 100px);
     min-width: 0;
+  }
+
+  .quantity-label-full {
+    display: none;
+  }
+
+  .quantity-label-compact {
+    display: inline;
   }
 
   h2 {
     overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 360px) {
+  mat-card-content {
+    padding-inline: 0.45rem;
+    gap: 0.3rem;
+  }
+
+  mat-form-field {
+    width: 84px;
+  }
+
+  h2 {
+    font-size: 0.84rem;
   }
 }

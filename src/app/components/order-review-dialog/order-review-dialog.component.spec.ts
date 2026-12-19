@@ -52,7 +52,7 @@ describe('OrderReviewDialogComponent', () => {
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).not.toContain('Αποστολή με email');
+    expect(fixture.nativeElement.textContent).not.toContain('Αποστολή');
   });
 
   it('shares the generated PDF when file sharing is supported', async () => {

@@ -130,7 +130,7 @@ html {
           serif,
         ),
       ),
-      density: 0,
+      density: -2,
     )
   );
 }
@@ -153,3 +153,90 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+
+app-root .button-label-compact {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  app-root .order-shell .order-footer {
+    position: static;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    margin-top: 0.5rem;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    padding: 0.55rem 0.75rem max(0.55rem, env(safe-area-inset-bottom));
+  }
+
+  app-root .order-shell .order-footer.has-selection {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+  }
+
+  app-root .order-shell.has-selection app-product-list {
+    padding-bottom: 5.5rem;
+  }
+
+  app-root .order-shell .order-footer > p:first-child {
+    text-align: left;
+    font-size: 0.78rem;
+  }
+
+  app-root .order-shell .order-footer .review-hint {
+    text-align: right;
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  app-root .order-shell .order-actions {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  app-root .order-shell .order-footer:not(.has-selection) .order-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-root .order-shell .order-actions button {
+    display: inline-flex;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding-inline: 0.45rem;
+    font-size: 0.76rem;
+    justify-content: center;
+  }
+
+  app-root .order-shell .order-actions mat-icon {
+    width: 18px;
+    height: 18px;
+    margin-inline-end: 0.2rem;
+    font-size: 18px;
+  }
+
+  app-root .button-label-full {
+    display: none;
+  }
+
+  app-root .button-label-compact {
+    display: inline;
+  }
+}
+
+@media (max-width: 380px) {
+  app-root .order-shell .order-footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-root .order-shell .order-footer > p:first-child,
+  app-root .order-shell .order-footer .review-hint {
+    text-align: center;
+  }
+}

@@ -106,15 +106,14 @@
       }
     </p>
     @if (orderItems().length > 0 && !orderDetailsComplete()) {
-      <p class="review-hint" role="status">
-        Λείπουν στοιχεία για την προεπισκόπηση: {{ missingOrderDetails() }}.
-      </p>
+      <p class="review-hint" role="status">Συμπληρώστε: {{ missingOrderDetails() }}.</p>
     }
     <div class="order-actions">
       @if (orderItems().length > 0) {
         <button matButton="outlined" class="clear-button" type="button" (click)="clearSelections()">
           <mat-icon aria-hidden="true">delete_sweep</mat-icon>
-          Καθαρισμός επιλογών
+          <span class="button-label-full">Καθαρισμός επιλογών</span>
+          <span class="button-label-compact">Καθαρισμός</span>
         </button>
       }
       <button
@@ -125,7 +124,8 @@
         (click)="reviewOrder()"
       >
         <mat-icon aria-hidden="true">picture_as_pdf</mat-icon>
-        Προεπισκόπηση παραγγελίας
+        <span class="button-label-full">Προεπισκόπηση παραγγελίας</span>
+        <span class="button-label-compact">Προεπισκόπηση</span>
       </button>
     </div>
   </footer>

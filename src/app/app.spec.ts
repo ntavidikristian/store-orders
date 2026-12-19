@@ -79,9 +79,7 @@ describe('App', () => {
       'button.review-button',
     ) as HTMLButtonElement;
     expect(reviewButton.disabled).toBe(false);
-    expect(element.textContent).toContain(
-      'Λείπουν στοιχεία για την προεπισκόπηση: όνομα καταστήματος.',
-    );
+    expect(element.textContent).toContain('Συμπληρώστε: όνομα καταστήματος.');
     reviewButton.click();
     fixture.detectChanges();
     expect(fixture.componentInstance['reviewAttempted']()).toBe(true);
@@ -107,9 +105,7 @@ describe('App', () => {
     deliveryDateInput.dispatchEvent(new Event('change', { bubbles: true }));
     fixture.detectChanges();
     expect(reviewButton.disabled).toBe(false);
-    expect(element.textContent).toContain(
-      'Λείπουν στοιχεία για την προεπισκόπηση: ημερομηνία παράδοσης.',
-    );
+    expect(element.textContent).toContain('Συμπληρώστε: ημερομηνία παράδοσης.');
     reviewButton.click();
     fixture.detectChanges();
     expect(element.textContent).toContain('Επιλέξτε ημερομηνία παράδοσης για να συνεχίσετε.');

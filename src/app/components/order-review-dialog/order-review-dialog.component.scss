@@ -3,33 +3,33 @@
 }
 
 h2[mat-dialog-title] {
-  padding: 1.5rem 1.5rem 0.75rem;
+  padding: 1.1rem 1.25rem 0.55rem;
   color: var(--mat-sys-primary);
   font-family: Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 500;
 }
 
 .review-content {
-  max-height: min(74vh, 760px);
-  padding: 0 1.5rem 1rem;
+  max-height: min(72vh, 760px);
+  padding: 0 1.25rem 0.75rem;
   box-sizing: border-box;
 }
 
 .order-lines {
-  margin-bottom: 1rem;
+  margin-bottom: 0.65rem;
   border: 1px solid #d9b791;
-  border-radius: 12px;
+  border-radius: 9px;
   overflow: hidden;
 }
 
 .order-line {
-  min-height: 44px;
-  padding: 0.6rem 0.85rem;
+  min-height: 36px;
+  padding: 0.4rem 0.7rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.65rem;
   min-width: 0;
   background: #fff6e9;
 }
@@ -48,7 +48,7 @@ h2[mat-dialog-title] {
 .item-quantities {
   flex-shrink: 0;
   color: var(--mat-sys-primary);
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -97,47 +97,78 @@ h2[mat-dialog-title] {
 }
 
 mat-dialog-actions {
-  padding: 0.75rem 1.5rem 1.25rem;
-  gap: 0.5rem;
+  padding: 0.55rem 1.25rem 0.9rem;
+  gap: 0.4rem;
 }
 
 @media (max-width: 600px) {
   h2[mat-dialog-title] {
-    padding-inline: 1rem;
+    padding: 0.75rem 0.85rem 0.4rem;
+    font-size: 1.2rem;
   }
 
   .review-content {
-    padding-inline: 1rem;
+    max-height: 68dvh;
+    padding: 0 0.85rem 0.55rem;
+  }
+
+  .order-lines {
+    max-height: 17dvh;
+    margin-bottom: 0.45rem;
+    overflow-y: auto;
+  }
+
+  .order-line {
+    min-height: 32px;
+    padding-block: 0.3rem;
+  }
+
+  .pdf-preview {
+    height: 36dvh;
+    min-height: 200px;
+  }
+
+  .share-hint {
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
   }
 
   mat-dialog-actions {
-    padding-inline: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0.35rem 0.85rem max(0.55rem, env(safe-area-inset-bottom));
+    gap: 0.4rem;
+  }
+
+  mat-dialog-actions:not(.has-share) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  mat-dialog-actions button,
+  mat-dialog-actions a {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    box-sizing: border-box;
+    margin: 0;
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .download-button,
+  .share-button {
+    grid-row: 1;
+  }
+
+  .close-button {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 380px) {
-  h2[mat-dialog-title] {
-    padding: 1rem 0.85rem 0.6rem;
-    font-size: 1.3rem;
-  }
-
-  .review-content {
-    padding-inline: 0.85rem;
-  }
-
   .order-line {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding-inline: 0.7rem;
-  }
-
-  .pdf-preview {
-    height: 45vh;
-  }
-
-  mat-dialog-actions {
-    flex-wrap: wrap;
-    padding-inline: 0.85rem;
+    gap: 0.45rem;
   }
 }

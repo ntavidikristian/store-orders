@@ -11,7 +11,10 @@
     <div class="quantity-fields">
       @if (product().orderTypes.includes(orderType.Package)) {
         <mat-form-field class="package-field" appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Κιβώτια</mat-label>
+          <mat-label>
+            <span class="quantity-label-full">Κιβώτια</span>
+            <span class="quantity-label-compact">Κιβ</span>
+          </mat-label>
           <mat-icon matPrefix aria-hidden="true">inventory_2</mat-icon>
           <input
             matInput
@@ -27,7 +30,10 @@
       }
       @if (product().orderTypes.includes(orderType.Unit)) {
         <mat-form-field class="unit-field" appearance="outline" subscriptSizing="dynamic">
-          <mat-label>Τεμάχια</mat-label>
+          <mat-label>
+            <span class="quantity-label-full">Τεμάχια</span>
+            <span class="quantity-label-compact">Τεμ</span>
+          </mat-label>
           <mat-icon matPrefix aria-hidden="true">shopping_bag</mat-icon>
           <input
             matInput
