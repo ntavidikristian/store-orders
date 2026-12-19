@@ -147,17 +147,17 @@
   {
     "id": "straws-short",
     "name": "ΚΑΛΑΜΑΚΙ ΚΟΝΤΟ",
-    "orderTypes": ["package", "unit"]
+    "orderTypes": ["package"]
   },
   {
     "id": "straws-straight",
     "name": "ΚΑΛΑΜΑΚΙ ΙΣΙΟ",
-    "orderTypes": ["package", "unit"]
+    "orderTypes": ["package"]
   },
   {
     "id": "straws-granita",
     "name": "ΚΑΛΑΜΑΚΙ ΓΡΑΝΙΤΑΣ",
-    "orderTypes": ["package", "unit"]
+    "orderTypes": ["package"]
   },
   {
     "id": "breadsticks-wholegrain-3kg",
